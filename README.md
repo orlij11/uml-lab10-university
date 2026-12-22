@@ -47,37 +47,37 @@ load|L01
 
 ### Диаграмма прецедентов
 
-[![Диаграмма прецедентов](docs/diagrams/use-cases.png)](docs/diagrams/use-cases.png)
+[![Диаграмма прецедентов](docs/diagrams/use-cases.png?v=20261222-1355)](docs/diagrams/use-cases.png?v=20261222-1355)
 
 [Векторная версия SVG](docs/diagrams/use-cases.svg)
 
 ### Диаграмма классов
 
-[![Диаграмма классов](docs/diagrams/classes.png)](docs/diagrams/classes.png)
+[![Диаграмма классов](docs/diagrams/classes.png?v=20261222-1355)](docs/diagrams/classes.png?v=20261222-1355)
 
 [Векторная версия SVG](docs/diagrams/classes.svg)
 
 ### Диаграмма последовательности (UC-07)
 
-[![Диаграмма последовательности (UC-07)](docs/diagrams/sequence.png)](docs/diagrams/sequence.png)
+[![Диаграмма последовательности (UC-07)](docs/diagrams/sequence.png?v=20261222-1355)](docs/diagrams/sequence.png?v=20261222-1355)
 
 [Векторная версия SVG](docs/diagrams/sequence.svg)
 
 ### Диаграмма активностей (UC-07)
 
-[![Диаграмма активностей (UC-07)](docs/diagrams/activity.png)](docs/diagrams/activity.png)
+[![Диаграмма активностей (UC-07)](docs/diagrams/activity.png?v=20261222-1355)](docs/diagrams/activity.png?v=20261222-1355)
 
 [Векторная версия SVG](docs/diagrams/activity.svg)
 
 ### Диаграмма состояний проекта (UC-10)
 
-[![Диаграмма состояний проекта (UC-10)](docs/diagrams/state.png)](docs/diagrams/state.png)
+[![Диаграмма состояний проекта (UC-10)](docs/diagrams/state.png?v=20261222-1355)](docs/diagrams/state.png?v=20261222-1355)
 
 [Векторная версия SVG](docs/diagrams/state.svg)
 
 ### Диаграмма классов по байткоду Java
 
-[![Диаграмма классов по байткоду Java](docs/diagrams/reverse-classes.png)](docs/diagrams/reverse-classes.png)
+[![Диаграмма классов по байткоду Java](docs/diagrams/reverse-classes.png?v=20261222-1355)](docs/diagrams/reverse-classes.png?v=20261222-1355)
 
 [Векторная версия SVG](docs/diagrams/reverse-classes.svg)
 
