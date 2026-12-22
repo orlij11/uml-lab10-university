@@ -1,0 +1,421 @@
+{
+  "classes": {
+    "Employee": {
+      "flags": "abstract",
+      "parent": "",
+      "fields": [
+        "final String socialCode",
+        "final String name",
+        "final String email"
+      ],
+      "ops": [
+        [
+          "Employee(String socialCode, String name, String email)",
+          "this.socialCode = required(socialCode, \"Соцкод\");\nthis.name = required(name, \"Имя\");\nthis.email = required(email, \"Электронная почта\");"
+        ],
+        [
+          "static String required(String value, String label)",
+          "if (value.isBlank()) {\n    throw new IllegalArgumentException(\"Пустое поле: \" + label);\n}\nreturn value.strip();"
+        ],
+        [
+          "String describe()",
+          "return socialCode + \" | \" + name + \" | \" + email;"
+        ]
+      ]
+    },
+    "AdministrativeEmployee": {
+      "flags": "final",
+      "parent": "Employee",
+      "fields": [],
+      "ops": [
+        [
+          "AdministrativeEmployee(String socialCode, String name, String email)",
+          "super(socialCode, name, email);"
+        ]
+      ]
+    },
+    "Institute": {
+      "flags": "final",
+      "parent": "",
+      "fields": [
+        "final String name",
+        "final String address"
+      ],
+      "ops": [
+        [
+          "Institute(String name, String address)",
+          "this.name = Employee.required(name, \"Название кафедры\");\nthis.address = Employee.required(address, \"Адрес\");"
+        ],
+        [
+          "String describe()",
+          "return name + \" (\" + address + \")\";"
+        ]
+      ]
+    },
+    "ResearchEmployee": {
+      "flags": "",
+      "parent": "Employee",
+      "fields": [
+        "final String area",
+        "final List<Institute> institutes = new ArrayList<>()"
+      ],
+      "ops": [
+        [
+          "ResearchEmployee(String socialCode, String name, String email, String area, Institute firstInstitute)",
+          "super(socialCode, name, email);\nthis.area = required(area, \"Область исследований\");\nattach(firstInstitute);"
+        ],
+        [
+          "void attach(Institute institute)",
+          "Objects.requireNonNull(institute);\nif (institutes.contains(institute)) {\n    throw new IllegalArgumentException(\"Сотрудник уже прикреплён к кафедре.\");\n}\ninstitutes.add(institute);"
+        ],
+        [
+          "String describe()",
+          "return super.describe() + \" | \" + area + \" | \"\n    + String.join(\", \", institutes.stream().map(Institute::describe).toList());"
+        ]
+      ]
+    },
+    "Lecturer": {
+      "flags": "final",
+      "parent": "ResearchEmployee",
+      "fields": [],
+      "ops": [
+        [
+          "Lecturer(String socialCode, String name, String email, String area, Institute institute)",
+          "super(socialCode, name, email, area, institute);"
+        ]
+      ]
+    },
+    "Faculty": {
+      "flags": "final",
+      "parent": "",
+      "fields": [
+        "final String name",
+        "Employee dean",
+        "final Map<String, Institute> institutes = new LinkedHashMap<>()"
+      ],
+      "ops": [
+        [
+          "Faculty(String name, Employee dean)",
+          "this.name = Employee.required(name, \"Название факультета\");\nappointDean(dean);"
+        ],
+        [
+          "void appointDean(Employee dean)",
+          "this.dean = Objects.requireNonNull(dean);"
+        ],
+        [
+          "void addInstitute(String name, String address)",
+          "Institute institute = new Institute(name, address);\nif (institutes.putIfAbsent(institute.name, institute) != null) {\n    throw new IllegalArgumentException(\"Кафедра с таким названием уже существует.\");\n}"
+        ],
+        [
+          "Institute findInstitute(String name)",
+          "Institute institute = institutes.get(name);\nif (institute == null) {\n    throw new IllegalArgumentException(\"Кафедра не найдена: \" + name);\n}\nreturn institute;"
+        ],
+        [
+          "String describe()",
+          "return name + \" | декан \" + dean.name + \" | \"\n    + String.join(\", \", institutes.values().stream().map(Institute::describe).toList());"
+        ]
+      ]
+    },
+    "ProjectParticipation": {
+      "flags": "final",
+      "parent": "",
+      "fields": [
+        "final ResearchEmployee researcher",
+        "final int hours"
+      ],
+      "ops": [
+        [
+          "ProjectParticipation(ResearchEmployee researcher, int hours)",
+          "if (hours <= 0) {\n    throw new IllegalArgumentException(\"Часы участия должны быть больше нуля.\");\n}\nthis.researcher = Objects.requireNonNull(researcher);\nthis.hours = hours;"
+        ],
+        [
+          "String describe()",
+          "return researcher.socialCode + \" (\" + hours + \" ч)\";"
+        ]
+      ]
+    },
+    "Project": {
+      "flags": "final",
+      "parent": "",
+      "fields": [
+        "final String name",
+        "final LocalDate start",
+        "final LocalDate end",
+        "final List<ProjectParticipation> participants = new ArrayList<>()",
+        "private String status = \"Запланирован\""
+      ],
+      "ops": [
+        [
+          "Project(String name, LocalDate start, LocalDate end)",
+          "this.name = Employee.required(name, \"Название проекта\");\nif (end.isBefore(start)) {\n    throw new IllegalArgumentException(\"Дата окончания предшествует дате начала.\");\n}\nthis.start = start;\nthis.end = end;"
+        ],
+        [
+          "void addParticipant(ResearchEmployee researcher, int hours)",
+          "if (status.equals(\"Завершён\")) {\n    throw new IllegalArgumentException(\"Проект завершён.\");\n}\nif (participants.stream().anyMatch(entry -> entry.researcher == researcher)) {\n    throw new IllegalArgumentException(\"Участие уже зарегистрировано.\");\n}\nProjectParticipation entry = new ProjectParticipation(researcher, hours);\nparticipants.add(entry);"
+        ],
+        [
+          "String describe()",
+          "return name + \" | \" + start + \" — \" + end + \" | \"\n    + String.join(\", \", participants.stream().map(ProjectParticipation::describe).toList()) + \" | \" + status;"
+        ],
+        [
+          "void transition(String action)",
+          "status = switch (status + \"/\" + action) {\n    case \"Запланирован/start\", \"Приостановлен/resume\" -> \"В работе\";\n    case \"В работе/pause\" -> \"Приостановлен\";\n    case \"В работе/finish\" -> \"Завершён\";\n    default -> throw new IllegalArgumentException(\"Недопустимый переход: \" + status + \" / \" + action);\n};"
+        ]
+      ]
+    },
+    "Course": {
+      "flags": "final",
+      "parent": "",
+      "fields": [
+        "final int id",
+        "final String name",
+        "final int weeklyHours",
+        "Lecturer lecturer"
+      ],
+      "ops": [
+        [
+          "Course(int id, String name, int weeklyHours, Lecturer lecturer)",
+          "if (id <= 0 || weeklyHours <= 0) {\n    throw new IllegalArgumentException(\"Номер курса и часы в неделю должны быть больше нуля.\");\n}\nthis.id = id;\nthis.name = Employee.required(name, \"Название курса\");\nthis.weeklyHours = weeklyHours;\nthis.lecturer = Objects.requireNonNull(lecturer);"
+        ],
+        [
+          "String describe()",
+          "return id + \" | \" + name + \" | \" + weeklyHours + \" ч/нед. | \" + lecturer.socialCode;"
+        ]
+      ]
+    },
+    "University": {
+      "flags": "final",
+      "parent": "",
+      "fields": [
+        "final String name",
+        "final Map<String, Faculty> faculties = new LinkedHashMap<>()",
+        "final Map<String, Employee> employees = new LinkedHashMap<>()",
+        "final Map<String, Project> projects = new LinkedHashMap<>()",
+        "final Map<Integer, Course> courses = new LinkedHashMap<>()"
+      ],
+      "ops": [
+        [
+          "University(String name)",
+          "this.name = Employee.required(name, \"Университет\");"
+        ],
+        [
+          "void addAdmin(String socialCode, String name, String email)",
+          "addEmployee(new AdministrativeEmployee(socialCode, name, email));"
+        ],
+        [
+          "void addResearcher(String socialCode, String name, String email, String area, String faculty, String institute)",
+          "Institute department = findFaculty(faculty).findInstitute(institute);\naddEmployee(new ResearchEmployee(socialCode, name, email, area, department));"
+        ],
+        [
+          "void addLecturer(String socialCode, String name, String email, String area, String faculty, String institute)",
+          "Institute department = findFaculty(faculty).findInstitute(institute);\naddEmployee(new Lecturer(socialCode, name, email, area, department));"
+        ],
+        [
+          "void addEmployee(Employee employee)",
+          "if (employees.putIfAbsent(employee.socialCode, employee) != null) {\n    throw new IllegalArgumentException(\"Социальный код уже зарегистрирован.\");\n}"
+        ],
+        [
+          "void addFaculty(String name, String deanCode)",
+          "Faculty faculty = new Faculty(name, findEmployee(deanCode));\nif (faculties.putIfAbsent(faculty.name, faculty) != null) {\n    throw new IllegalArgumentException(\"Факультет с таким названием уже существует.\");\n}"
+        ],
+        [
+          "void addInstitute(String faculty, String name, String address)",
+          "findFaculty(faculty).addInstitute(name, address);"
+        ],
+        [
+          "void assignDean(String faculty, String deanCode)",
+          "findFaculty(faculty).appointDean(findEmployee(deanCode));"
+        ],
+        [
+          "void attachResearcher(String socialCode, String faculty, String institute)",
+          "findResearcher(socialCode).attach(findFaculty(faculty).findInstitute(institute));"
+        ],
+        [
+          "void addProject(String name, LocalDate start, LocalDate end)",
+          "Project project = new Project(name, start, end);\nif (projects.putIfAbsent(project.name, project) != null) {\n    throw new IllegalArgumentException(\"Проект с таким названием уже существует.\");\n}"
+        ],
+        [
+          "void assignToProject(String socialCode, String projectName, int hours)",
+          "ResearchEmployee researcher = findResearcher(socialCode);\nProject project = findProject(projectName);\nproject.addParticipant(researcher, hours);"
+        ],
+        [
+          "void addCourse(int id, String name, int weeklyHours, String lecturerCode)",
+          "Employee employee = findEmployee(lecturerCode);\nif (!(employee instanceof Lecturer lecturer)) {\n    throw new IllegalArgumentException(\"Вести курс может преподаватель.\");\n}\nCourse course = new Course(id, name, weeklyHours, lecturer);\nif (courses.putIfAbsent(id, course) != null) {\n    throw new IllegalArgumentException(\"Курс с таким номером уже существует.\");\n}"
+        ],
+        [
+          "int employeeCount()",
+          "return employees.size();"
+        ],
+        [
+          "String overview()",
+          "StringJoiner out = new StringJoiner(\"\\n\");\nout.add(name + \" | сотрудников: \" + employeeCount());\nout.add(\"Факультеты и кафедры\");\nfaculties.values().forEach(faculty -> out.add(faculty.describe()));\nout.add(\"Сотрудники\");\nemployees.values().forEach(employee -> out.add(employee.getClass().getSimpleName() + \" | \" + employee.describe()));\nout.add(registry());\nreturn out.toString();"
+        ],
+        [
+          "Employee findEmployee(String socialCode)",
+          "Employee employee = employees.get(socialCode);\nif (employee == null) {\n    throw new IllegalArgumentException(\"Сотрудник не найден: \" + socialCode);\n}\nreturn employee;"
+        ],
+        [
+          "ResearchEmployee findResearcher(String socialCode)",
+          "Employee employee = findEmployee(socialCode);\nif (!(employee instanceof ResearchEmployee researcher)) {\n    throw new IllegalArgumentException(\"Нужен научный сотрудник или преподаватель.\");\n}\nreturn researcher;"
+        ],
+        [
+          "Faculty findFaculty(String name)",
+          "Faculty faculty = faculties.get(name);\nif (faculty == null) {\n    throw new IllegalArgumentException(\"Факультет не найден: \" + name);\n}\nreturn faculty;"
+        ],
+        [
+          "Project findProject(String name)",
+          "Project project = projects.get(name);\nif (project == null) {\n    throw new IllegalArgumentException(\"Проект не найден: \" + name);\n}\nreturn project;"
+        ],
+        [
+          "void changeStatus(String name, String action)",
+          "findProject(name).transition(action);"
+        ],
+        [
+          "String staffCard(String code)",
+          "return findEmployee(code).describe();"
+        ],
+        [
+          "String department(String faculty, String institute)",
+          "Institute unit = findFaculty(faculty).findInstitute(institute);\nStringJoiner rows = new StringJoiner(\"\\n\");\nrows.add(faculty + \" / \" + unit.describe());\nfor (Employee employee : employees.values()) {\n    if (employee instanceof ResearchEmployee researcher && researcher.institutes.contains(unit)) {\n        rows.add(employee.socialCode + \" | \" + employee.name);\n    }\n}\nreturn rows.toString();"
+        ],
+        [
+          "String weeklyLoad(String code)",
+          "if (!(findEmployee(code) instanceof Lecturer lecturer)) {\n    throw new IllegalArgumentException(\"Нагрузка доступна только для преподавателя.\");\n}\nlong hours = courses.values().stream().filter(course -> course.lecturer == lecturer)\n    .mapToLong(course -> course.weeklyHours).sum();\nreturn lecturer.name + \" | \" + hours + \" ч/нед.\";"
+        ],
+        [
+          "void reassign(int id, String code)",
+          "Course course = courses.get(id);\nif (course == null) {\n    throw new IllegalArgumentException(\"Курс не найден: \" + id);\n}\nif (!(findEmployee(code) instanceof Lecturer lecturer)) {\n    throw new IllegalArgumentException(\"Вести курс может преподаватель.\");\n}\ncourse.lecturer = lecturer;"
+        ],
+        [
+          "String registry()",
+          "StringJoiner rows = new StringJoiner(\"\\n\");\nrows.add(\"Проекты\");\nprojects.values().forEach(project -> rows.add(project.describe()));\nrows.add(\"Курсы\");\ncourses.values().forEach(course -> rows.add(course.describe()));\nreturn rows.toString();"
+        ]
+      ]
+    },
+    "ConsoleApp": {
+      "flags": "public final",
+      "parent": "",
+      "fields": [
+        "final University university",
+        "final BufferedReader input",
+        "final PrintStream output"
+      ],
+      "ops": [
+        [
+          "ConsoleApp(University university, BufferedReader input, PrintStream output)",
+          "this.university = university;\nthis.input = input;\nthis.output = output;"
+        ],
+        [
+          "public static void main(String[] args) throws IOException",
+          "if (args.length > 1) {\n    throw new IllegalArgumentException(\"Ожидается имя одного файла команд.\");\n}\ntry (BufferedReader input = args.length == 0\n        ? new BufferedReader(new InputStreamReader(System.in, StandardCharsets.UTF_8))\n        : Files.newBufferedReader(Path.of(args[0]), StandardCharsets.UTF_8)) {\n    University university = new University(\"Воронежский государственный университет\");\n    PrintStream output = new PrintStream(System.out, true, StandardCharsets.UTF_8);\n    new ConsoleApp(university, input, output).run();\n}"
+        ],
+        [
+          "void run() throws IOException",
+          "output.println(\"Университетская информационная система. Введите help.\");\nString line;\nwhile ((line = input.readLine()) != null) {\n    if (line.isBlank() || line.stripLeading().startsWith(\"#\")) {\n        continue;\n    }\n    if (line.strip().equals(\"exit\")) {\n        output.println(\"Работа завершена.\");\n        return;\n    }\n    output.println(\"> \" + line);\n    execute(line);\n}"
+        ],
+        [
+          "void execute(String line)",
+          "String[] a = Arrays.stream(line.split(\"\\\\|\", -1)).map(String::strip).toArray(String[]::new);\ntry {\n    switch (a[0]) {\n        case \"admin\" -> {\n            requireArguments(a, 3);\n            university.addAdmin(a[1], a[2], a[3]);\n        }\n        case \"researcher\" -> {\n            requireArguments(a, 6);\n            university.addResearcher(a[1], a[2], a[3], a[4], a[5], a[6]);\n        }\n        case \"lecturer\" -> {\n            requireArguments(a, 6);\n            university.addLecturer(a[1], a[2], a[3], a[4], a[5], a[6]);\n        }\n        case \"faculty\" -> {\n            requireArguments(a, 2);\n            university.addFaculty(a[1], a[2]);\n        }\n        case \"institute\" -> {\n            requireArguments(a, 3);\n            university.addInstitute(a[1], a[2], a[3]);\n        }\n        case \"dean\" -> {\n            requireArguments(a, 2);\n            university.assignDean(a[1], a[2]);\n        }\n        case \"attach\" -> {\n            requireArguments(a, 3);\n            university.attachResearcher(a[1], a[2], a[3]);\n        }\n        case \"project\" -> {\n            requireArguments(a, 3);\n            university.addProject(a[1], LocalDate.parse(a[2]), LocalDate.parse(a[3]));\n        }\n        case \"participate\" -> {\n            requireArguments(a, 3);\n            university.assignToProject(a[1], a[2], Integer.parseInt(a[3]));\n        }\n        case \"course\" -> {\n            requireArguments(a, 4);\n            university.addCourse(Integer.parseInt(a[1]), a[2], Integer.parseInt(a[3]), a[4]);\n        }\n        case \"overview\" -> {\n            requireArguments(a, 0);\n            output.println(university.overview());\n            return;\n        }\n        case \"status\" -> {\n            requireArguments(a, 2);\n            university.changeStatus(a[1], a[2]);\n        }\n        case \"card\" -> {\n            requireArguments(a, 1);\n            output.println(university.staffCard(a[1]));\n            return;\n        }\n        case \"department\" -> {\n            requireArguments(a, 2);\n            output.println(university.department(a[1], a[2]));\n            return;\n        }\n        case \"load\" -> {\n            requireArguments(a, 1);\n            output.println(university.weeklyLoad(a[1]));\n            return;\n        }\n        case \"reassign\" -> {\n            requireArguments(a, 2);\n            university.reassign(Integer.parseInt(a[1]), a[2]);\n        }\n        case \"registry\" -> {\n            requireArguments(a, 0);\n            output.println(university.registry());\n            return;\n        }\n        case \"help\" -> {\n            requireArguments(a, 0);\n            showHelp();\n            return;\n        }\n        default -> throw new IllegalArgumentException(\"Неизвестная команда. Введите help.\");\n    }\n    output.println(\"Запись сохранена.\");\n} catch (NumberFormatException exception) {\n    output.println(\"Ошибка: введите целое число.\");\n} catch (DateTimeParseException exception) {\n    output.println(\"Ошибка: введите существующую дату в формате ГГГГ-ММ-ДД.\");\n} catch (IllegalArgumentException exception) {\n    output.println(\"Ошибка: \" + exception.getMessage());\n}"
+        ],
+        [
+          "void requireArguments(String[] args, int count)",
+          "if (args.length != count + 1) {\n    throw new IllegalArgumentException(\"Ожидается аргументов: \" + count + \". Введите help.\");\n}"
+        ],
+        [
+          "void showHelp()",
+          "output.println(\"\"\"\n    admin | соцкод | имя | email\n    researcher | соцкод | имя | email | область исследований | факультет | кафедра\n    lecturer | соцкод | имя | email | область исследований | факультет | кафедра\n    faculty | название | соцкод декана\n    institute | факультет | название | адрес\n    dean | факультет | соцкод нового декана\n    attach | соцкод | факультет | кафедра\n    project | название | начало | окончание\n    participate | соцкод | проект | часы\n    course | номер | название | часов в неделю | соцкод преподавателя\n    overview\n    status | проект | start, pause, resume или finish\n    card | соцкод\n    department | факультет | кафедра\n    load | соцкод преподавателя\n    reassign | номер курса | соцкод\n    registry\n    exit\n    \"\"\");"
+        ]
+      ]
+    }
+  },
+  "links": [
+    [
+      "ConsoleApp",
+      "University",
+      "university",
+      "--",
+      "0..*",
+      "1"
+    ],
+    [
+      "University",
+      "Faculty",
+      "faculties",
+      "*--",
+      "1",
+      "0..*"
+    ],
+    [
+      "University",
+      "Employee",
+      "employees",
+      "o--",
+      "1",
+      "0..*"
+    ],
+    [
+      "University",
+      "Project",
+      "projects",
+      "--",
+      "1",
+      "0..*"
+    ],
+    [
+      "University",
+      "Course",
+      "courses",
+      "--",
+      "1",
+      "0..*"
+    ],
+    [
+      "Faculty",
+      "Employee",
+      "dean",
+      "--",
+      "0..*",
+      "1"
+    ],
+    [
+      "Faculty",
+      "Institute",
+      "institutes",
+      "*--",
+      "1",
+      "0..*"
+    ],
+    [
+      "ResearchEmployee",
+      "Institute",
+      "institutes",
+      "--",
+      "0..*",
+      "1..*"
+    ],
+    [
+      "Project",
+      "ProjectParticipation",
+      "participants",
+      "*--",
+      "1",
+      "0..*"
+    ],
+    [
+      "ProjectParticipation",
+      "ResearchEmployee",
+      "researcher",
+      "--",
+      "0..*",
+      "1"
+    ],
+    [
+      "Course",
+      "Lecturer",
+      "lecturer",
+      "--",
+      "0..*",
+      "1"
+    ]
+  ]
+}

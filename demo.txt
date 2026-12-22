@@ -1,0 +1,32 @@
+admin|A01|Анна Белова|anna@example.org
+faculty|ФКН|A01
+institute|ФКН|ИС|Университетская пл., 1
+institute|ФКН|ПМ|Университетская пл., 1
+researcher|R01|Павел Орлов|pavel@example.org|Анализ данных|ФКН|ИС
+lecturer|L01|Ирина Волкова|irina@example.org|Моделирование|ФКН|ПМ
+dean|ФКН|L01
+attach|R01|ФКН|ПМ
+project|Графы|2026-09-01|2027-06-30
+participate|R01|Графы|24
+participate|L01|Графы|0
+participate|R01|Графы|40
+participate|A01|Графы|12
+participate|R01|Нет проекта|12
+participate|L01|Графы|12
+course|101|UML-моделирование|4|L01
+course|101|Теория графов|2|L01
+course|102|Анализ данных|2|R01
+overview
+card|R01
+department|ФКН|ПМ
+load|L01
+lecturer|L02|Олег Серов|oleg@example.org|Графы|ФКН|ИС
+reassign|101|L02
+load|L01
+load|L02
+status|Графы|start
+status|Графы|pause
+status|Графы|resume
+status|Графы|finish
+registry
+exit
