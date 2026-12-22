@@ -47,37 +47,37 @@ load|L01
 
 ### Диаграмма прецедентов
 
-[![Диаграмма прецедентов](docs/diagrams/use-cases.png?v=20261222-1355)](docs/diagrams/use-cases.png?v=20261222-1355)
+[![Диаграмма прецедентов](https://github.com/orlij11/uml-lab10-university/raw/daa8fd4644d7598d8f0d14348f0ff53516cbcfb8/docs/diagrams/use-cases.png)](https://github.com/orlij11/uml-lab10-university/raw/daa8fd4644d7598d8f0d14348f0ff53516cbcfb8/docs/diagrams/use-cases.png)
 
 [Векторная версия SVG](docs/diagrams/use-cases.svg)
 
 ### Диаграмма классов
 
-[![Диаграмма классов](docs/diagrams/classes.png?v=20261222-1355)](docs/diagrams/classes.png?v=20261222-1355)
+[![Диаграмма классов](https://github.com/orlij11/uml-lab10-university/raw/daa8fd4644d7598d8f0d14348f0ff53516cbcfb8/docs/diagrams/classes.png)](https://github.com/orlij11/uml-lab10-university/raw/daa8fd4644d7598d8f0d14348f0ff53516cbcfb8/docs/diagrams/classes.png)
 
 [Векторная версия SVG](docs/diagrams/classes.svg)
 
 ### Диаграмма последовательности (UC-07)
 
-[![Диаграмма последовательности (UC-07)](docs/diagrams/sequence.png?v=20261222-1355)](docs/diagrams/sequence.png?v=20261222-1355)
+[![Диаграмма последовательности (UC-07)](https://github.com/orlij11/uml-lab10-university/raw/daa8fd4644d7598d8f0d14348f0ff53516cbcfb8/docs/diagrams/sequence.png)](https://github.com/orlij11/uml-lab10-university/raw/daa8fd4644d7598d8f0d14348f0ff53516cbcfb8/docs/diagrams/sequence.png)
 
 [Векторная версия SVG](docs/diagrams/sequence.svg)
 
 ### Диаграмма активностей (UC-07)
 
-[![Диаграмма активностей (UC-07)](docs/diagrams/activity.png?v=20261222-1355)](docs/diagrams/activity.png?v=20261222-1355)
+[![Диаграмма активностей (UC-07)](https://github.com/orlij11/uml-lab10-university/raw/daa8fd4644d7598d8f0d14348f0ff53516cbcfb8/docs/diagrams/activity.png)](https://github.com/orlij11/uml-lab10-university/raw/daa8fd4644d7598d8f0d14348f0ff53516cbcfb8/docs/diagrams/activity.png)
 
 [Векторная версия SVG](docs/diagrams/activity.svg)
 
 ### Диаграмма состояний проекта (UC-10)
 
-[![Диаграмма состояний проекта (UC-10)](docs/diagrams/state.png?v=20261222-1355)](docs/diagrams/state.png?v=20261222-1355)
+[![Диаграмма состояний проекта (UC-10)](https://github.com/orlij11/uml-lab10-university/raw/daa8fd4644d7598d8f0d14348f0ff53516cbcfb8/docs/diagrams/state.png)](https://github.com/orlij11/uml-lab10-university/raw/daa8fd4644d7598d8f0d14348f0ff53516cbcfb8/docs/diagrams/state.png)
 
 [Векторная версия SVG](docs/diagrams/state.svg)
 
 ### Диаграмма классов по байткоду Java
 
-[![Диаграмма классов по байткоду Java](docs/diagrams/reverse-classes.png?v=20261222-1355)](docs/diagrams/reverse-classes.png?v=20261222-1355)
+[![Диаграмма классов по байткоду Java](https://github.com/orlij11/uml-lab10-university/raw/daa8fd4644d7598d8f0d14348f0ff53516cbcfb8/docs/diagrams/reverse-classes.png)](https://github.com/orlij11/uml-lab10-university/raw/daa8fd4644d7598d8f0d14348f0ff53516cbcfb8/docs/diagrams/reverse-classes.png)
 
 [Векторная версия SVG](docs/diagrams/reverse-classes.svg)
 
