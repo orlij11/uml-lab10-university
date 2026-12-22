@@ -41,12 +41,44 @@ load|L01
 
 [Пять редактируемых схем](Lab10-UML.drawio) открываются в diagrams.net. У каждой схемы своя вкладка.
 
-- [Прецеденты](docs/diagrams/use-cases.svg)
-- [Классы](docs/diagrams/classes.svg)
-- [Последовательность оформления участия (UC-07)](docs/diagrams/sequence.svg)
-- [Проверка участия (UC-07)](docs/diagrams/activity.svg)
-- [Состояния проекта (UC-10)](docs/diagrams/state.svg)
-- [Классы после компиляции](docs/diagrams/reverse-classes.svg)
+Ниже приведены изображения всех схем. Нажмите на изображение, чтобы открыть полноразмерную PNG-версию.
+
+### Диаграмма прецедентов
+
+[![Диаграмма прецедентов](docs/diagrams/use-cases.png)](docs/diagrams/use-cases.png)
+
+[Векторная версия SVG](docs/diagrams/use-cases.svg)
+
+### Диаграмма классов
+
+[![Диаграмма классов](docs/diagrams/classes.png)](docs/diagrams/classes.png)
+
+[Векторная версия SVG](docs/diagrams/classes.svg)
+
+### Диаграмма последовательности (UC-07)
+
+[![Диаграмма последовательности (UC-07)](docs/diagrams/sequence.png)](docs/diagrams/sequence.png)
+
+[Векторная версия SVG](docs/diagrams/sequence.svg)
+
+### Диаграмма активностей (UC-07)
+
+[![Диаграмма активностей (UC-07)](docs/diagrams/activity.png)](docs/diagrams/activity.png)
+
+[Векторная версия SVG](docs/diagrams/activity.svg)
+
+### Диаграмма состояний проекта (UC-10)
+
+[![Диаграмма состояний проекта (UC-10)](docs/diagrams/state.png)](docs/diagrams/state.png)
+
+[Векторная версия SVG](docs/diagrams/state.svg)
+
+### Диаграмма классов по байткоду Java
+
+[![Диаграмма классов по байткоду Java](docs/diagrams/reverse-classes.png)](docs/diagrams/reverse-classes.png)
+
+[Векторная версия SVG](docs/diagrams/reverse-classes.svg)
+
 
 ## Прецеденты
 
