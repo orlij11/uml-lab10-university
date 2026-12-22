@@ -1,0 +1,123 @@
+@startuml
+title Диаграмма классов по байткоду Java
+hide circle
+skinparam classAttributeIconSize 0
+class AdministrativeEmployee {
+  ~AdministrativeEmployee(String, String, String)
+}
+Employee <|-- AdministrativeEmployee
+class ConsoleApp {
+  ~university : University {readOnly}
+  ~input : BufferedReader {readOnly}
+  ~output : PrintStream {readOnly}
+  ~ConsoleApp(University, BufferedReader, PrintStream)
+  +{static} void main(String[]) throws IOException
+  ~void run() throws IOException
+  ~void execute(String)
+  ~void requireArguments(String[], int)
+  ~void showHelp()
+}
+class Course {
+  ~id : int {readOnly}
+  ~name : String {readOnly}
+  ~weeklyHours : int {readOnly}
+  ~lecturer : Lecturer
+  ~Course(int, String, int, Lecturer)
+  ~String describe()
+}
+abstract class Employee {
+  ~socialCode : String {readOnly}
+  ~name : String {readOnly}
+  ~email : String {readOnly}
+  ~Employee(String, String, String)
+  ~{static} String required(String, String)
+  ~String describe()
+}
+class Faculty {
+  ~name : String {readOnly}
+  ~dean : Employee
+  ~institutes : Map<String, Institute> {readOnly}
+  ~Faculty(String, Employee)
+  ~void appointDean(Employee)
+  ~void addInstitute(String, String)
+  ~Institute findInstitute(String)
+  ~String describe()
+}
+class Institute {
+  ~name : String {readOnly}
+  ~address : String {readOnly}
+  ~Institute(String, String)
+  ~String describe()
+}
+class Lecturer {
+  ~Lecturer(String, String, String, String, Institute)
+}
+ResearchEmployee <|-- Lecturer
+class Project {
+  ~name : String {readOnly}
+  ~start : LocalDate {readOnly}
+  ~end : LocalDate {readOnly}
+  ~participants : List<ProjectParticipation> {readOnly}
+  -status : String
+  ~Project(String, LocalDate, LocalDate)
+  ~void addParticipant(ResearchEmployee, int)
+  ~String describe()
+  ~void transition(String)
+}
+class ProjectParticipation {
+  ~researcher : ResearchEmployee {readOnly}
+  ~hours : int {readOnly}
+  ~ProjectParticipation(ResearchEmployee, int)
+  ~String describe()
+}
+class ResearchEmployee {
+  ~area : String {readOnly}
+  ~institutes : List<Institute> {readOnly}
+  ~ResearchEmployee(String, String, String, String, Institute)
+  ~void attach(Institute)
+  ~String describe()
+}
+Employee <|-- ResearchEmployee
+class University {
+  ~name : String {readOnly}
+  ~faculties : Map<String, Faculty> {readOnly}
+  ~employees : Map<String, Employee> {readOnly}
+  ~projects : Map<String, Project> {readOnly}
+  ~courses : Map<Integer, Course> {readOnly}
+  ~University(String)
+  ~void addAdmin(String, String, String)
+  ~void addResearcher(String, String, String, String, String, String)
+  ~void addLecturer(String, String, String, String, String, String)
+  ~void addEmployee(Employee)
+  ~void addFaculty(String, String)
+  ~void addInstitute(String, String, String)
+  ~void assignDean(String, String)
+  ~void attachResearcher(String, String, String)
+  ~void addProject(String, LocalDate, LocalDate)
+  ~void assignToProject(String, String, int)
+  ~void addCourse(int, String, int, String)
+  ~int employeeCount()
+  ~String overview()
+  ~Employee findEmployee(String)
+  ~ResearchEmployee findResearcher(String)
+  ~Faculty findFaculty(String)
+  ~Project findProject(String)
+  ~void changeStatus(String, String)
+  ~String staffCard(String)
+  ~String department(String, String)
+  ~String weeklyLoad(String)
+  ~void reassign(int, String)
+  ~String registry()
+}
+ConsoleApp "0..*" -- "1" University : university
+University "1" *-- "0..*" Faculty : faculties
+University "1" o-- "0..*" Employee : employees
+University "1" -- "0..*" Project : projects
+University "1" -- "0..*" Course : courses
+Faculty "0..*" -- "1" Employee : dean
+Faculty "1" *-- "0..*" Institute : institutes
+ResearchEmployee "0..*" -- "1..*" Institute : institutes
+Project "1" *-- "0..*" ProjectParticipation : participants
+ProjectParticipation "0..*" -- "1" ResearchEmployee : researcher
+Course "0..*" -- "1" Lecturer : lecturer
+@enduml

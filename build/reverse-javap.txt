@@ -1,0 +1,123 @@
+Compiled from "AdministrativeEmployee.java"
+final class uis.AdministrativeEmployee extends uis.Employee {
+  uis.AdministrativeEmployee(java.lang.String, java.lang.String, java.lang.String);
+}
+Compiled from "ConsoleApp.java"
+public final class uis.ConsoleApp {
+  final uis.University university;
+  final java.io.BufferedReader input;
+  final java.io.PrintStream output;
+  uis.ConsoleApp(uis.University, java.io.BufferedReader, java.io.PrintStream);
+  public static void main(java.lang.String[]) throws java.io.IOException;
+  void run() throws java.io.IOException;
+  void execute(java.lang.String);
+  void requireArguments(java.lang.String[], int);
+  void showHelp();
+  private static java.lang.String[] lambda$execute$0(int);
+}
+Compiled from "Course.java"
+final class uis.Course {
+  final int id;
+  final java.lang.String name;
+  final int weeklyHours;
+  uis.Lecturer lecturer;
+  uis.Course(int, java.lang.String, int, uis.Lecturer);
+  java.lang.String describe();
+}
+Compiled from "Employee.java"
+abstract class uis.Employee {
+  final java.lang.String socialCode;
+  final java.lang.String name;
+  final java.lang.String email;
+  uis.Employee(java.lang.String, java.lang.String, java.lang.String);
+  static java.lang.String required(java.lang.String, java.lang.String);
+  java.lang.String describe();
+}
+Compiled from "Faculty.java"
+final class uis.Faculty {
+  final java.lang.String name;
+  uis.Employee dean;
+  final java.util.Map<java.lang.String, uis.Institute> institutes;
+  uis.Faculty(java.lang.String, uis.Employee);
+  void appointDean(uis.Employee);
+  void addInstitute(java.lang.String, java.lang.String);
+  uis.Institute findInstitute(java.lang.String);
+  java.lang.String describe();
+}
+Compiled from "Institute.java"
+final class uis.Institute {
+  final java.lang.String name;
+  final java.lang.String address;
+  uis.Institute(java.lang.String, java.lang.String);
+  java.lang.String describe();
+}
+Compiled from "Lecturer.java"
+final class uis.Lecturer extends uis.ResearchEmployee {
+  uis.Lecturer(java.lang.String, java.lang.String, java.lang.String, java.lang.String, uis.Institute);
+}
+Compiled from "Project.java"
+final class uis.Project {
+  final java.lang.String name;
+  final java.time.LocalDate start;
+  final java.time.LocalDate end;
+  final java.util.List<uis.ProjectParticipation> participants;
+  private java.lang.String status;
+  uis.Project(java.lang.String, java.time.LocalDate, java.time.LocalDate);
+  void addParticipant(uis.ResearchEmployee, int);
+  java.lang.String describe();
+  void transition(java.lang.String);
+  private static boolean lambda$addParticipant$0(uis.ResearchEmployee, uis.ProjectParticipation);
+}
+Compiled from "ProjectParticipation.java"
+final class uis.ProjectParticipation {
+  final uis.ResearchEmployee researcher;
+  final int hours;
+  uis.ProjectParticipation(uis.ResearchEmployee, int);
+  java.lang.String describe();
+}
+Compiled from "ResearchEmployee.java"
+class uis.ResearchEmployee extends uis.Employee {
+  final java.lang.String area;
+  final java.util.List<uis.Institute> institutes;
+  uis.ResearchEmployee(java.lang.String, java.lang.String, java.lang.String, java.lang.String, uis.Institute);
+  void attach(uis.Institute);
+  java.lang.String describe();
+}
+Compiled from "University.java"
+final class uis.University {
+  final java.lang.String name;
+  final java.util.Map<java.lang.String, uis.Faculty> faculties;
+  final java.util.Map<java.lang.String, uis.Employee> employees;
+  final java.util.Map<java.lang.String, uis.Project> projects;
+  final java.util.Map<java.lang.Integer, uis.Course> courses;
+  uis.University(java.lang.String);
+  void addAdmin(java.lang.String, java.lang.String, java.lang.String);
+  void addResearcher(java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String);
+  void addLecturer(java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String);
+  void addEmployee(uis.Employee);
+  void addFaculty(java.lang.String, java.lang.String);
+  void addInstitute(java.lang.String, java.lang.String, java.lang.String);
+  void assignDean(java.lang.String, java.lang.String);
+  void attachResearcher(java.lang.String, java.lang.String, java.lang.String);
+  void addProject(java.lang.String, java.time.LocalDate, java.time.LocalDate);
+  void assignToProject(java.lang.String, java.lang.String, int);
+  void addCourse(int, java.lang.String, int, java.lang.String);
+  int employeeCount();
+  java.lang.String overview();
+  uis.Employee findEmployee(java.lang.String);
+  uis.ResearchEmployee findResearcher(java.lang.String);
+  uis.Faculty findFaculty(java.lang.String);
+  uis.Project findProject(java.lang.String);
+  void changeStatus(java.lang.String, java.lang.String);
+  java.lang.String staffCard(java.lang.String);
+  java.lang.String department(java.lang.String, java.lang.String);
+  java.lang.String weeklyLoad(java.lang.String);
+  void reassign(int, java.lang.String);
+  java.lang.String registry();
+  private static void lambda$registry$5(java.util.StringJoiner, uis.Course);
+  private static void lambda$registry$4(java.util.StringJoiner, uis.Project);
+  private static long lambda$weeklyLoad$3(uis.Course);
+  private static boolean lambda$weeklyLoad$2(uis.Lecturer, uis.Course);
+  private static void lambda$overview$1(java.util.StringJoiner, uis.Employee);
+  private static void lambda$overview$0(java.util.StringJoiner, uis.Faculty);
+}
